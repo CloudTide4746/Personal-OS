@@ -1,5 +1,5 @@
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
+import { lazy, Suspense, type MouseEvent } from "react";
+import { BrowserRouter, HashRouter, Navigate, Routes, Route } from "react-router-dom";
 import { AppShell } from "./components/layout/AppShell";
 import Dashboard from "./pages/Dashboard";
 import CbtDaily from "./pages/CbtDaily";
@@ -17,8 +17,27 @@ import PersonalPanel from "./pages/PersonalPanel";
 const LifeModulePage = lazy(() => import("./pages/LifeModulePage"));
 
 export default function App() {
+  const Router = window.personalOS ? HashRouter : BrowserRouter;
+  const handleExternalLinkClick = (event: MouseEvent<HTMLElement>) => {
+    const bridge = window.personalOS;
+    if (!bridge) return;
+
+    const target = event.target as HTMLElement;
+    if (target.closest("input, textarea, select, button, [contenteditable=\"true\"]")) return;
+
+    const anchor = target.closest("a");
+    if (!anchor) return;
+
+    const url = new URL(anchor.href, window.location.href);
+    if (url.protocol !== "https:") return;
+
+    event.preventDefault();
+    void bridge.app.openExternal(url.toString());
+  };
+
   return (
-    <BrowserRouter>
+    <div onClickCapture={handleExternalLinkClick}>
+      <Router>
       <Routes>
         <Route element={<AppShell />}>
           <Route path="/" element={<Dashboard />} />
@@ -43,6 +62,7 @@ export default function App() {
           <Route path="/life/:moduleId" element={<Suspense fallback={<div className="life-loading">正在打开生活模块…</div>}><LifeModulePage /></Suspense>} />
         </Route>
       </Routes>
-    </BrowserRouter>
+      </Router>
+    </div>
   );
 }

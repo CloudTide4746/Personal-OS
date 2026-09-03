@@ -1104,6 +1104,11 @@ input[type="number"]:focus {
   margin-bottom: 18px;
 }
 
+.life-nav-section { margin-bottom: 10px; }
+.life-nav-section > p { margin-bottom: 4px; }
+.life-nav-section:not(:first-of-type) { padding-top: 4px; border-top: 1px solid #f0f1f2; }
+.life-nav-section button { min-height: 32px; padding: 0 8px; gap: 8px; font-size: 13px; }
+
 .workspace-nav-section > p {
   margin: 0 8px 6px;
   color: #8f959e;
@@ -1207,7 +1212,10 @@ input[type="number"]:focus {
   gap: 20px;
   background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--color-border);
+  -webkit-app-region: drag;
 }
+
+.app-header button, .app-header input, .app-header a { -webkit-app-region: no-drag; }
 
 .header-left {
   min-width: 0;
@@ -1248,6 +1256,19 @@ input[type="number"]:focus {
   align-items: center;
   gap: 12px;
 }
+
+.window-controls { display: flex; align-items: stretch; height: 64px; margin-left: 4px; }
+.window-control { width: 42px; height: 64px; padding: 0; border: 0; background: transparent; color: #707780; display: grid; place-items: center; cursor: pointer; }
+.window-control:hover { background: #f0f1f2; color: #1f2329; }
+.window-close-control:hover { background: #d94b4b; color: #fff; }
+.window-minimize-icon { width: 11px; height: 1px; background: currentColor; }
+.window-maximize-icon { width: 11px; height: 11px; border: 1px solid currentColor; }
+.window-restore-icon { width: 10px; height: 10px; border: 1px solid currentColor; position: relative; }
+.window-restore-icon::before { content: ""; position: absolute; width: 8px; height: 8px; border: 1px solid currentColor; top: -4px; left: 3px; background: transparent; }
+.window-close-icon { width: 13px; height: 13px; position: relative; }
+.window-close-icon::before, .window-close-icon::after { content: ""; position: absolute; top: 6px; left: 0; width: 13px; height: 1px; background: currentColor; }
+.window-close-icon::before { transform: rotate(45deg); }
+.window-close-icon::after { transform: rotate(-45deg); }
 
 .header-search {
   width: 230px;
@@ -2731,6 +2752,7 @@ textarea.rumination-input { min-height: 100px; resize: vertical; }
     height: 56px;
     flex-basis: 56px;
     padding: 0 14px;
+    -webkit-app-region: no-drag;
   }
 
   .header-menu-button {
@@ -2750,6 +2772,9 @@ textarea.rumination-input { min-height: 100px; resize: vertical; }
   .header-search {
     display: none;
   }
+
+  .window-controls { height: 56px; margin-right: -14px; }
+  .window-control { width: 38px; height: 56px; }
 
   .app-main {
     padding: 18px 14px 92px;
@@ -2970,7 +2995,7 @@ textarea.rumination-input { min-height: 100px; resize: vertical; }
 /* ── Personal life OS modules ── */
 .workspace-nav-divider { display:flex; align-items:center; gap:8px; margin:22px 8px 14px; color:#7d838c; font-size:10px; font-weight:800; letter-spacing:.12em; }
 .workspace-nav-divider::before,.workspace-nav-divider::after { content:""; height:1px; flex:1; background:#dfe2e6; }
-.life-nav-section { margin-bottom:14px; }
+.life-nav-section { margin-bottom:10px; }
 .life-nav-glyph { width:18px; height:18px; display:grid; place-items:center; flex:0 0 auto; border:1px solid currentColor; border-radius:50%; font:700 10px/1 Georgia,"Noto Serif SC",serif; }
 .life-page { --life-accent:#315c4c; max-width:1220px; margin:0 auto; padding-bottom:48px; color:#222927; }
 .life-loading{display:grid;min-height:55vh;place-items:center;color:#7b8481;font-size:.8rem}

@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { formatDateCN } from "../../lib/utils";
 import { useUIStore } from "../../stores/uiStore";
@@ -23,6 +23,16 @@ export const Header = memo(function Header() {
   const navigate = useNavigate();
   const setMobileOpen = useUIStore((s) => s.setMobileSidebarOpen);
   const pageName = routeNames[location.pathname] ?? "工作台";
+  const [isMaximized, setIsMaximized] = useState(false);
+
+  useEffect(() => {
+    window.personalOS?.window.isMaximized().then(setIsMaximized);
+  }, []);
+
+  const handleToggleMaximize = async () => {
+    const value = await window.personalOS?.window.toggleMaximize();
+    if (typeof value === "boolean") setIsMaximized(value);
+  };
 
   return (
     <header className="app-header">
@@ -43,6 +53,11 @@ export const Header = memo(function Header() {
         <div className="header-date">
           <AppIcon name="calendar" />
           <span>{formatDateCN(new Date())}</span>
+        </div>
+        <div className="window-controls" aria-label="窗口控制">
+          <button type="button" className="window-control" onClick={() => window.personalOS?.window.minimize()} aria-label="最小化" title="最小化"><span className="window-minimize-icon" /></button>
+          <button type="button" className="window-control" onClick={handleToggleMaximize} aria-label={isMaximized ? "还原" : "最大化"} title={isMaximized ? "还原" : "最大化"}><span className={isMaximized ? "window-restore-icon" : "window-maximize-icon"} /></button>
+          <button type="button" className="window-control window-close-control" onClick={() => window.personalOS?.window.close()} aria-label="关闭" title="关闭"><span className="window-close-icon" /></button>
         </div>
       </div>
     </header>
