@@ -15,6 +15,7 @@ import type {
 } from "../types/effort";
 import type { RpgProfile, RpgRecord } from "../types/rpg";
 import type { LifeRecord, LifeSetting } from "../types/life";
+import type { QuickTodo } from "../types/quick-tools";
 
 export class WorkbenchDB extends Dexie {
   cbtRecords!: EntityTable<CbtRecord, "id">;
@@ -47,6 +48,7 @@ export class WorkbenchDB extends Dexie {
   rpgRecords!: EntityTable<RpgRecord, "id">;
   lifeRecords!: EntityTable<LifeRecord, "id">;
   lifeSettings!: EntityTable<LifeSetting, "key">;
+  quickTodos!: EntityTable<QuickTodo, "id">;
 
   constructor() {
     super("workbench");
@@ -147,6 +149,39 @@ export class WorkbenchDB extends Dexie {
     this.version(8).stores({
       lifeRecords: "++id, module, kind, status, occurredOn, createdAt, updatedAt, archivedAt, [module+occurredOn]",
       lifeSettings: "&key, updatedAt",
+    });
+    this.version(9).stores({
+      cbtRecords: "++id, legacyId, createdAt, problemType",
+      hardStartRecords: "++id, legacyId, createdAt, verdict",
+      recoveryRecords: "++id, legacyId, createdAt, verdict",
+      gameToStudyRecords: "++id, legacyId, createdAt",
+      activityLog: "++id, tool, event, createdAt",
+      ruminationRecords: "++id, legacyId, createdAt, kind, status",
+      upgradeChallenges: "++id, legacyId, createdAt, status, dueAt",
+      dailyMainTasks: "++id, &dateKey, createdAt",
+      constructionRecords: "++id, legacyId, dateKey, createdAt, type, status, sourceId",
+      pointLedger: "++id, legacyId, dateKey, createdAt, kind, sourceId",
+      gameSessions: "++id, legacyId, dateKey, createdAt, status",
+      rewardCoupons: "++id, legacyId, createdAt, type, expiresAt, usedAt",
+      dailyReviews: "++id, &dateKey, createdAt",
+      rewardMilestones: "++id, &threshold, unlockedAt",
+      avoidanceEvents: "++id, legacyId, dateKey, createdAt, primaryType, status",
+      avoidanceTimers: "++id, legacyId, dateKey, createdAt, type, topicKey, stoppedAt",
+      avoidanceDebts: "++id, legacyId, dateKey, createdAt, type, status, dueAt",
+      executionPlans: "++id, legacyId, createdAt, role, status",
+      executionChecklist: "++id, legacyId, planId, createdAt, completedAt, removedAt",
+      ideaParking: "++id, legacyId, createdAt, status, approvedAt",
+      backlogMilestones: "++id, legacyId, createdAt, completedAt, rewardGrantedAt",
+      stopLists: "++id, legacyId, createdAt, dueAt, completedAt",
+      effortTasks: "++id, legacyId, dateKey, createdAt, category, status, completion, deletedAt",
+      effortDayPlans: "++id, &dateKey, createdAt",
+      effortPoints: "++id, legacyId, dateKey, createdAt, kind, reason, sourceId",
+      effortRedemptions: "++id, legacyId, dateKey, createdAt, item",
+      rpgProfiles: "id",
+      rpgRecords: "++id, attribute, createdAt",
+      lifeRecords: "++id, module, kind, status, occurredOn, createdAt, updatedAt, archivedAt, [module+occurredOn]",
+      lifeSettings: "&key, updatedAt",
+      quickTodos: "++id, createdAt, completedAt",
     });
   }
 }

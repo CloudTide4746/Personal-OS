@@ -19,6 +19,11 @@ export interface EffortData {
   redemptions: import("../types/effort").EffortRedemption[];
 }
 
+export async function addEffortTask(task: EffortTask): Promise<void> {
+  await db.effortTasks.add(task);
+  await syncPoints(task.dateKey);
+}
+
 export function useEffortData(): EffortData | undefined {
   return useLiveQuery(async () => {
     const [tasks, plans, points, redemptions] = await Promise.all([

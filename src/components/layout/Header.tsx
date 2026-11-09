@@ -14,6 +14,7 @@ const routeNames: Record<string, string> = {
   "/rewards": "游戏奖励",
   "/rumination": "反刍拦截",
   "/execution": "执行防逃避",
+  "/effort": "有效投入测评",
   "/history": "历史记录",
   "/analytics": "数据看板",
 };
@@ -24,10 +25,15 @@ export const Header = memo(function Header() {
   const setMobileOpen = useUIStore((s) => s.setMobileSidebarOpen);
   const pageName = routeNames[location.pathname] ?? "工作台";
   const [isMaximized, setIsMaximized] = useState(false);
+  const [widgetEnabled, setWidgetEnabled] = useState(false);
 
   useEffect(() => {
     window.personalOS?.window.isMaximized().then(setIsMaximized);
+    window.personalOS?.widget.getEnabled().then(setWidgetEnabled);
+    return window.personalOS?.widget.onVisibility(setWidgetEnabled);
   }, []);
+
+  useEffect(() => window.personalOS?.app.onNavigate((route) => navigate(route)), [navigate]);
 
   const handleToggleMaximize = async () => {
     const value = await window.personalOS?.window.toggleMaximize();
@@ -45,6 +51,21 @@ export const Header = memo(function Header() {
         <strong>{pageName}</strong>
       </div>
       <div className="header-actions">
+        {window.personalOS && (
+          <button
+            type="button"
+            className={`desktop-widget-switch${widgetEnabled ? " is-enabled" : ""}`}
+            role="switch"
+            aria-checked={widgetEnabled}
+            aria-label="桌面悬浮球"
+            title="显示或隐藏桌面悬浮球；右键悬浮球打开计时快捷菜单"
+            onClick={() => { void window.personalOS?.widget.setEnabled(!widgetEnabled).then(setWidgetEnabled); }}
+          >
+            <AppIcon name="clock" />
+            <span>桌面悬浮球</span>
+            <i aria-hidden="true" />
+          </button>
+        )}
         <button className="header-search" onClick={() => navigate("/history")}>
           <AppIcon name="search" />
           <span>搜索记录</span>

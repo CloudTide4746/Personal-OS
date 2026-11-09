@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+.desktop-widget-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-card);
+  color: var(--color-muted);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+.desktop-widget-switch > svg { width: 15px; height: 15px; }
+.desktop-widget-switch > i { width: 25px; height: 15px; padding: 2px; border-radius: 20px; background: #a6abb4; }
+.desktop-widget-switch > i::after { content: ""; display: block; width: 11px; height: 11px; border-radius: 50%; background: white; transition: transform 140ms ease; }
+.desktop-widget-switch.is-enabled { color: var(--color-accent-green); background: var(--color-accent-green-soft); border-color: var(--color-accent-green); }
+.desktop-widget-switch.is-enabled > i { background: var(--color-accent-green); }
+.desktop-widget-switch.is-enabled > i::after { transform: translateX(10px); }
+.desktop-widget-switch:hover { border-color: var(--color-accent-green); }
+
 @theme {
   /* ── Feishu-inspired productivity palette ── */
   --color-bg: #f5f6f7;
@@ -3544,6 +3567,35 @@ textarea.rumination-input { min-height: 100px; resize: vertical; }
   border-color: var(--color-accent-green);
   color: #fff;
 }
+
+.quick-tools-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.quick-tools-grid .effort-panel { min-width: 0; }
+.effort-kicker { color: var(--color-muted); font-size: .68rem; font-weight: 700; letter-spacing: .12em; }
+.quick-todo-form { display: flex; gap: .5rem; margin: .75rem 0; }
+.quick-todo-form input, .quick-timer-field input, .quick-timer-field select, .quick-timer-modes input { min-width: 0; min-height: 40px; padding: .45rem .7rem; border: 1px solid var(--color-border); border-radius: .55rem; background: var(--color-card); color: var(--color-text); font: inherit; }
+.quick-todo-form input { flex: 1; }
+.quick-todo-form button, .quick-timer-actions button { padding: .55rem .9rem; border: 1px solid var(--color-accent-green); border-radius: .55rem; background: var(--color-accent-green); color: white; font-weight: 650; cursor: pointer; }
+.quick-todo-form button:disabled, .quick-timer-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.quick-todo-list { display: grid; gap: .2rem; }
+.quick-todo-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .65rem; padding: .55rem 0; border-bottom: 1px solid var(--color-border); }
+.quick-todo-row > input { accent-color: var(--color-accent-green); }
+.quick-todo-row > span { overflow-wrap: anywhere; font-size: .88rem; }
+.quick-todo-row.is-done > span { color: var(--color-muted); text-decoration: line-through; }
+.quick-todo-row > button, .quick-timer-actions button.text { border: 0; background: transparent; color: var(--color-muted); cursor: pointer; font: inherit; font-size: .75rem; }
+.quick-tools-empty { margin: .6rem 0 0; color: var(--color-muted); font-size: .76rem; }
+.quick-timer-modes { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .8rem 0 .25rem; }
+.quick-timer-modes > button { padding: .4rem .7rem; border: 1px solid var(--color-border); border-radius: 999px; background: transparent; color: var(--color-muted); cursor: pointer; }
+.quick-timer-modes > button.active { border-color: var(--color-accent-green); color: var(--color-accent-green); }
+.quick-timer-modes > button:disabled { opacity: .6; cursor: default; }
+.quick-timer-modes label { display: inline-flex; align-items: center; gap: .35rem; color: var(--color-muted); font-size: .8rem; }
+.quick-timer-modes input { width: 4.5rem; }
+.quick-timer-display { display: block; margin: .35rem 0 .7rem; color: var(--color-text); font-variant-numeric: tabular-nums; font-size: clamp(2.3rem, 5vw, 3.3rem); line-height: 1.1; }
+.quick-timer-field { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: .55rem; margin: .45rem 0; color: var(--color-muted); font-size: .8rem; }
+.quick-timer-field input, .quick-timer-field select { width: 100%; }
+.quick-timer-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+.quick-timer-actions button.secondary { border-color: var(--color-border); background: var(--color-card); color: var(--color-text); }
+.quick-timer-actions button.text { padding: .55rem; }
+@media (max-width: 760px) { .quick-tools-grid { grid-template-columns: 1fr; } }
 
 .effort-panel {
   background: var(--color-card);

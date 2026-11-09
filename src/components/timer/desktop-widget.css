@@ -1,0 +1,45 @@
+html:has(.desktop-orb),
+html:has(.desktop-orb) body,
+html:has(.desktop-orb) #root {
+  background: transparent;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  color-scheme: light;
+}
+
+.desktop-orb {
+  position: absolute;
+  inset: 4px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #17243b;
+  color: #edf3ff;
+  box-shadow: 0 2px 4px #111c3040;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: background 140ms ease, color 140ms ease;
+}
+.desktop-orb:hover { background: #243958; }
+.desktop-orb:active { cursor: grabbing; background: #304767; }
+.desktop-orb:focus-visible { outline: 2px solid #8db7ff; outline-offset: 1px; }
+.desktop-orb > svg:not(.desktop-orb-ring) { flex-shrink: 0; pointer-events: none; }
+.desktop-orb > span { font: 600 11px/14px "Consolas", monospace; letter-spacing: -.25px; pointer-events: none; }
+.desktop-orb > span.is-long { font-size: 9px; }
+.desktop-orb-ring { position: absolute; inset: 0; width: 56px; height: 56px; transform: rotate(-90deg); pointer-events: none; }
+.desktop-orb-ring circle { fill: none; stroke-width: 2; }
+.desktop-orb-track { stroke: #ffffff20; }
+.desktop-orb-progress { stroke: #91a3bd; stroke-linecap: round; }
+.desktop-orb.is-running .desktop-orb-progress { stroke: #80b8ff; }
+.desktop-orb.is-done { background: #1b5845; }
+.desktop-orb.is-done .desktop-orb-track { stroke: #8dedbd; }
+@media (prefers-reduced-motion: reduce) { .desktop-orb { transition: none; } }

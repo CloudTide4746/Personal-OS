@@ -15,6 +15,7 @@ import { EffortToday } from "../components/effort/EffortToday";
 import { EffortStats } from "../components/effort/EffortStats";
 import { EffortRecords } from "../components/effort/EffortRecords";
 import { EffortRewards } from "../components/effort/EffortRewards";
+import { QuickTools } from "../components/effort/QuickTools";
 import type { EffortTask } from "../types/effort";
 
 type Tab = "today" | "stats" | "records" | "rewards";
@@ -101,6 +102,7 @@ export default function EffortSystem() {
 
       {tab === "today" && (
         <>
+          <QuickTools />
           {draft ? (
             <EffortReview draft={draft} onSave={handleSave} onCancel={() => setDraft(null)} />
           ) : session ? (
